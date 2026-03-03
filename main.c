@@ -93,23 +93,25 @@ int decrypt( int ciphertext ) {
 
 int power ( int base, int exponent ) {
 
+	long long base_value = base % n();
+	long long result = 1;
+
 	if ( exponent < 0 )
 	{
-		base = 1 / base;
+		base_value = 1 / base_value;
 		exponent = -exponent;
 	}
 
-	int result = 1;
 
 	while ( exponent > 0 )
 	{
 		if ( exponent & 1 )
-			result *= base;
+			result = (result * base) % n();
 
-		base *= base;
+		base_value = (base_value * base_value) % n();
 		exponent /= 2;
 	}
-	return result;
+	return (int) result;
 }
 
 
