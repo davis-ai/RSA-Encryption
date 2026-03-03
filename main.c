@@ -2,16 +2,16 @@
 #include <math.h>
 
 
-double p = 2.0000, q = 5.0000, e = 3.0000;
+int p = 1409, q = 2969, e =2003;
 
 
 
 // Modular Mulpticlicative Inverse : Naive method
 // ( A * X ) % M = 1
 
-double Mod_Inverse (double A, double M) {
+int Mod_Inverse (int A, int M) {
 
-	for ( double x = 1; x < M; x++ )
+	for ( int x = 1; x < M; x++ )
 		if ( ((x % M) * (A % M)) % M == 1 )
 			return x;
 	return -1;
@@ -37,50 +37,77 @@ double Mod_Inverse (double A, double M) {
 
  */
 
-double phi_ ( double P, double Q ) { return (P - 1) * (Q - 1); }
-
-void encrypt ( char );
-void decrypt ( char );
+int phi () { return (p - 1) * (q - 1); }
+int power( int, int);
 
 
-const double phi = phi_(p, q);
+int encrypt ( int );
+int decrypt ( int );
+
+
 
 int main() {
 
-	char text = 'A';
+	int text = 123;
+
+	// Message
+	printf("Original text : %d \n\n", text);
 	
 	// Ciphertext
-	encrypt (text);
-	printf("Ciphertext : %c \n", text);	
+	text = encrypt (text);
+	printf("Ciphertext : %d \n", text);	
 
 	
 	// Decryption
-	decrypt (text);
-	printf("Decryption : %c \n", text);	
+	text = decrypt (text);
+	printf("Decryption : %d \n", text);	
 
 	return 0;
 
 }
 
 
-void encrypt ( char message ) {
+int encrypt ( int message ) {
 
 
-	message = (char) (pow( (double)(message), e) % phi);
+	// message = (char) (power( (int)(message), e) % phi());
+	
+	return message = power( message, e ) % phi();
 
 } 
 
-void decrypt ( char ciphertext ) {
+int decrypt( int ciphertext ) {
 
 
-	double d = Mod_Inverse(e, phi);
+	int d = Mod_Inverse(e, phi());
 	
-	ciphertext = (char) (pow( (double)(ciphertext), d) % phi);
+	// ciphertext = (char) (power( (int)(ciphertext), d) % phi());
+	
+	 return ciphertext = power( ciphertext, d ) % phi();
 
  } 
 
 
+int power ( int base, int exponent ) {
 
+	if ( exponent < 0 )
+	{
+		base = 1 / base;
+		exponent = -exponent;
+	}
+
+	int result = 1;
+
+	while ( exponent > 0 )
+	{
+		if ( exponent & 1 )
+			result *= base;
+
+		base *= base;
+		exponent /= 2;
+	}
+
+}
 
 
 
