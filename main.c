@@ -2,7 +2,7 @@
 #include <math.h>
 
 
-int p = 1409, q = 2969, e =2003;
+int p = 2, q = 3, e = 5;
 
 
 
@@ -19,8 +19,8 @@ int Mod_Inverse (int A, int M) {
 }
 
 /*
- C = M^e Mod ϕ(n) 
- M = C^d Mod ϕ(n)
+ C = M^e Mod n 
+ M = C^d Mod n
 
  n = p * q
  ϕ(n) = (p-1) * (q-1)
@@ -37,6 +37,7 @@ int Mod_Inverse (int A, int M) {
 
  */
 
+int n () { return p * q; };
 int phi () { return (p - 1) * (q - 1); }
 int power( int, int);
 
@@ -48,7 +49,9 @@ int decrypt ( int );
 
 int main() {
 
-	int text = 123;
+	int text;
+	
+	scanf("%d", &text);
 
 	// Message
 	printf("Original text : %d \n\n", text);
@@ -72,7 +75,7 @@ int encrypt ( int message ) {
 
 	// message = (char) (power( (int)(message), e) % phi());
 	
-	return message = power( message, e ) % phi();
+	return message = power( message, e ) % n(); 
 
 } 
 
@@ -83,7 +86,7 @@ int decrypt( int ciphertext ) {
 	
 	// ciphertext = (char) (power( (int)(ciphertext), d) % phi());
 	
-	 return ciphertext = power( ciphertext, d ) % phi();
+	 return ciphertext = power( ciphertext, d ) % n(); 
 
  } 
 
@@ -106,7 +109,7 @@ int power ( int base, int exponent ) {
 		base *= base;
 		exponent /= 2;
 	}
-
+	return result;
 }
 
 
